@@ -6,7 +6,7 @@
 | Fly | app `poa-x402-seller` · org `personal` · region `lhr` · **one** machine · volume `seller_data` → `/data` |
 | payTo | `0xdC6C7F3dcEC8Ac75d3656bfD697a693acEB38244` (`seller.address`) |
 | Key | Fly secret `SELLER_PRIVATE_KEY` (write-only) · local `.env.fly` (gitignored) · one backup outside the repo |
-| Monitor | `.github/workflows/monitor.yml`, every 3 h — a failure emails you |
+| Monitor | none scheduled (workflow removed 9 December 2026); run `node monitor.mjs` by hand |
 | Durable record | `/data/seller-ledger.json`, `/data/seller-receipts.jsonl` · volume snapshots daily, kept 14 days |
 
 ## Is it OK?
@@ -19,7 +19,7 @@ curl -s https://poa-x402-seller.fly.dev/health    # sales, balance, pending, ima
 ```
 
 `stopped` in `fly status` is fine — the machine sleeps when idle and wakes on the next request
-(first call takes a few seconds). Monitor runs: `gh run list -R xternal/poa-x402-seller -w monitor`.
+(first call takes a few seconds).
 
 ## Change and deploy
 
